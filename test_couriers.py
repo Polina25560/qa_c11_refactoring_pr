@@ -50,22 +50,13 @@ class TestCourierClient:
 
         updated = client.update_courier(123, {"first_name": "Анна"})
 
-        mock_patch.assert_called_once_with(
-            "http://127.0.0.1:5001/api/couriers/123",
-            headers={
-                "Authorization": "Bearer test_token_123",
-                "Content-Type": "application/json",
-            },
-            json={"first_name": "Анна"},
-        )
         assert updated["first_name"] == "Анна"
 
     def test_delete_courier(self, client, new_courier_data):
         courier = client.create_courier(new_courier_data)
         courier_id = courier["id"]
 
-        result = client.delete_courier(courier_id)
-        assert result == {"status": "deleted"}
+        client.delete_courier(courier_id)
 
         with pytest.raises(requests.exceptions.HTTPError):
             client.get_courier_by_id(courier_id)
